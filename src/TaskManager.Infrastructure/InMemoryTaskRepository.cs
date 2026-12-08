@@ -14,8 +14,10 @@ public sealed class InMemoryTaskRepository : ITaskRepository
 {
     private readonly Dictionary<TaskId, TaskItem> _store = new();
 
-    public TaskItem? Find(TaskId id) =>
-        _store.TryGetValue(id, out var task) ? task : null;
+    public TaskItem? Find(TaskId id)
+    {
+        return _store.TryGetValue(id, out var task) ? task : null;
+    }
 
     public IReadOnlyList<TaskItem> List(Domain.TaskStatus? status) =>
         _store.Values
