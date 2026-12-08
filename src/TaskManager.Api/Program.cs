@@ -23,4 +23,8 @@ app.MapScalarApiReference(options =>
 });
 app.MapTaskEndpoints();
 
+// Landing on the bare host opens the API UI instead of a 404.
+app.MapGet("/", () => Results.Redirect("/scalar/v1", permanent: false))
+   .ExcludeFromDescription();
+
 app.Run();

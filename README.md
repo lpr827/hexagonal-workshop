@@ -51,7 +51,9 @@ dotnet test  tests/TaskManager.Tests
 
 # HTTP adapter
 dotnet run --project src/TaskManager.Api
-# → OpenAPI UI at the printed /openapi URL; try POST /api/tasks
+# → Scalar UI at http://localhost:5000/scalar/v1 (the bare
+#   http://localhost:5000 redirects there); try POST /api/tasks
+# → raw OpenAPI 3.1 document at http://localhost:5000/openapi/v1.json
 
 # Second adapter over the same ports — note there is no HTTP anywhere:
 dotnet run --project src/TaskManager.Cli -- add "Buy milk"
